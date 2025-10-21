@@ -1,54 +1,129 @@
-# C++ objects and libs
-*.slo
-*.lo
-*.o
-*.a
-*.la
-*.lai
-*.so
-*.so.*
-*.dll
-*.dylib
+###############################################################################
+# Qt + C++ 项目通用 .gitignore
+# 环境: Windows 11 + Qt 5.14.2 + Qt Creator 4.11.1 Community
+# 用途: 多个 Qt 项目共存的个人仓库（例如 Gitee）
+# 说明: 保留源码与项目文件，忽略构建产物、本地配置与缓存文件
+###############################################################################
 
-# Qt-es
-object_script.*.Release
-object_script.*.Debug
-*_plugin_import.cpp
-/.qmake.cache
-/.qmake.stash
+##############################
+# 一、构建输出目录 (Build)
+##############################
+# Qt Creator 常见构建目录
+build*/
+out/
+debug/
+release/
+bin/
+obj/
+tmp/
+log/
+dist/
+# 可执行和中间文件
+*.exe
+*.dll
+*.so
+*.a
+*.lib
+*.pdb
+*.idb
+*.ilk
+*.o
+*.obj
+
+##############################
+# 二、Qt Creator 用户配置文件
+##############################
+# 含本地路径和环境信息，不可移植
+*.user
 *.pro.user
 *.pro.user.*
 *.qbs.user
 *.qbs.user.*
-*.moc
+*.creator.user
+*.creator.user.*
+*.qmlproject.user
+*.qmlproject.user.*
+
+##############################
+# 三、Qt 构建缓存与自动生成文件
+##############################
+# qmake 缓存
+*.qmake.stash
+*.qmake.cache
+# Qt 自动生成文件
 moc_*.cpp
 moc_*.h
 qrc_*.cpp
 ui_*.h
+*_plugin_import.cpp
+*_qmlcache.qrc
+object_script.*.Release
+object_script.*.Debug
+# 翻译编译文件
 *.qmlc
 *.jsc
-Makefile*
-*build-*
 *.qm
 *.prl
 
-# Qt unit tests
-target_wrapper.*
-
-# QtCreator
-*.autosave
-
-# QtCreator Qml
-*.qmlproject.user
-*.qmlproject.user.*
-
-# QtCreator CMake
-CMakeLists.txt.user*
-
-# QtCreator 4.8< compilation database 
+##############################
+# 四、CMake 支持（若部分项目使用 CMake）
+##############################
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+Makefile
+Makefile.*
 compile_commands.json
 
-# QtCreator local machine specific files for imported projects
-*creator.user*
+##############################
+# 五、日志 / 临时 / 备份文件
+##############################
+*.log
+*.tmp
+*.bak
+*.old
+*.swp
+*.autosave
 
-*_qmlcache.qrc
+##############################
+# 六、IDE 环境目录
+##############################
+.vscode/
+.idea/
+.vs/
+
+##############################
+# 七、操作系统临时文件
+##############################
+# Windows
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.cache/
+.nfs*
+
+##############################
+# 八、自定义(根据需要扩展)
+##############################
+# 示例:
+# test_*/            # 临时测试目录
+# experiments/       # 实验性项目目录
+
+###############################################################################
+# 提示:
+# - 保留的内容应包括: 源码(.cpp/.h)、UI(.ui)、资源(.qrc)、项目文件(.pro/.pri)、说明文档(README.md)
+# - 若仓库中包含多个项目，可在根目录放置本文件，每个子项目会自动继承忽略规则
+# - 若已有被追踪的缓存文件，可执行:
+#   git rm -r --cached .
+#   git add .
+#   git commit -m "应用统一的 .gitignore 规则"
+###############################################################################
